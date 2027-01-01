@@ -20,21 +20,6 @@
 
 Searching for internships across several websites is slow and repetitive. This project automates it: it **extracts** offers, **transforms** and validates them, **loads** them into a relational database, and **notifies** you about new ones.
 
-## 🖥️ Dashboard
-
-![Dashboard preview](docs/dashboard.png)
-
-## ✨ Features
-
-- 🕷️ **Multi-source collection** from Publimaroc (HTML) and Dreamjob (RSS feed)
-- 🧹 **Data cleaning and validation** of text, dates and required fields
-- 🔁 **Deduplication** using an MD5 hash of the offer URL and `ON CONFLICT DO NOTHING`
-- 📧 **Email notifications** for each newly inserted offer
-- ⚡ **REST API** with search, filters and pagination
-- 📊 **Web dashboard** to browse opportunities
-- ⏱️ **Scheduled runs**, with a 30-minute pause between executions
-- 🛡️ **Fault isolation**: one failing spider does not stop the others
-
 ## 🏗 Architecture
 
 ![Architecture](docs/architecture.png)
@@ -52,6 +37,21 @@ flowchart LR
     H --> J[FastAPI]
     J --> K[Dashboard / Nginx]
 ```
+
+## 🖥️ Dashboard
+
+![Dashboard preview](docs/dashboard.png)
+
+## ✨ Features
+
+- 🕷️ **Multi-source collection** from Publimaroc (HTML) and Dreamjob (RSS feed)
+- 🧹 **Data cleaning and validation** of text, dates and required fields
+- 🔁 **Deduplication** using an MD5 hash of the offer URL and `ON CONFLICT DO NOTHING`
+- 📧 **Email notifications** for each newly inserted offer
+- ⚡ **REST API** with search, filters and pagination
+- 📊 **Web dashboard** to browse opportunities
+- ⏱️ **Scheduled runs**, with a 30-minute pause between executions
+- 🛡️ **Fault isolation**: one failing spider does not stop the others
 
 ## 🧰 Tech Stack
 
